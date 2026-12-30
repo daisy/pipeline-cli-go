@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	VERSION = "2.3.1-SNAPSHOT"
+	VERSION = "2.4.1-SNAPSHOT"
 )
 
 const (
