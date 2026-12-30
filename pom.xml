@@ -101,4 +101,20 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <!-- Parent POM org.daisy:daisy:4 declares com.sun:tools as a system-scoped
+         dependency of maven-antrun-plugin, pointing to ${tools.jar}. On Java 9+
+         tools.jar no longer exists. Point to any existing jar so Maven doesn't
+         fail resolving the (unused) dependency. -->
+    <profile>
+      <id>no-tools-jar</id>
+      <activation>
+        <jdk>[9,)</jdk>
+      </activation>
+      <properties>
+        <tools.jar>${java.home}/lib/jrt-fs.jar</tools.jar>
+      </properties>
+    </profile>
+  </profiles>
 </project>
